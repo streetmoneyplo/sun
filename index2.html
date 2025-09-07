@@ -1,0 +1,42 @@
+<meta http-equiv="refresh" content="195">
+
+<iframe
+    width="300"
+    height="200"
+    src="https://rutube.ru/play/embed/https://rutube.ru/video/ca90dae76c13d3b21d4e3cbc50052384?t=0&q=144&autoplay=true"
+    frameBorder="0"
+    allow="clipboard-write; autoplay"
+    webkitAllowFullScreen
+    mozallowfullscreen
+    allowFullScreen>
+</iframe>
+
+<iframe
+    width="300"
+    height="200"
+    src="https://rutube.ru/play/embed/https://rutube.ru/video/6c48d0f426bd4148af55c4f55a86e398?t=0&q=144&autoplay=true"
+    frameBorder="0"
+    allow="clipboard-write; autoplay"
+    webkitAllowFullScreen
+    mozallowfullscreen
+    allowFullScreen>
+</iframe>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const iframes = Array.from(document.querySelectorAll('iframe'));
+        iframes.forEach((iframe, index) => {
+            iframe.addEventListener('load', () => {
+                setTimeout(() => {
+                    try {
+                        const target = iframe.contentWindow;
+                        target.postMessage(JSON.stringify({type: 'player:mute'}), '*');
+                        target.postMessage(JSON.stringify({type: 'player:play', data: {}}), '*');
+                    } catch (e) {
+                        console.warn(`Ошибка при отправке сообщений в iframe #${index + 1}:`, e);
+                    }
+                }, 500);
+            });
+        });
+    });
+</script>
